@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MealMile — Pre-order food along your road trip</title>
+  <meta name="description" content="MealMile finds the best dhabas and restaurants along your route. Plan your trip, pre-order and pay on the go, and your meal is ready when you arrive.">
+  <meta name="theme-color" content="#06100A">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MealMile — Your meal, ready when you arrive">
+  <meta property="og:description" content="Plan your trip, pre-order from dhabas and restaurants on your route, and never miss a great meal on your journey.">
+  <meta property="og:image" content="assets/img/logo-app-icon.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark"><span class="mark mark--fill"></span></div>
+    <div class="loader__count"><span data-count>0</span></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <a href="#top" class="brand" aria-label="MealMile home">
+      <span class="mark brand__mark"></span>
+      <span class="brand__word">MealMile</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#partners">For restaurants</a>
+    </nav>
+    <a href="#download" class="btn btn--small btn--light magnetic">Get the app</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-hero>
+      <div class="hero__map" aria-hidden="true">
+        <svg class="hero__svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="routeGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#1BA04D" stop-opacity="0"/>
+              <stop offset=".25" stop-color="#1BA04D"/>
+              <stop offset="1" stop-color="#5BF08F"/>
+            </linearGradient>
+            <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+              <stop offset="0" stop-color="#06100A" stop-opacity="0"/>
+              <stop offset="1" stop-color="#06100A" stop-opacity=".95"/>
+            </radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="hero__roads" data-roads></g>
+          <path class="hero__route-base" d="M560 1060 C 690 930, 760 860, 880 790 S 1060 680, 1120 560 S 1240 330, 1390 270 S 1580 150, 1680 70"/>
+          <path class="hero__route" data-route filter="url(#glow)" d="M560 1060 C 690 930, 760 860, 880 790 S 1060 680, 1120 560 S 1240 330, 1390 270 S 1580 150, 1680 70"/>
+          <circle class="hero__car" data-car r="7" filter="url(#glow)"/>
+          <rect width="1600" height="1000" fill="url(#vignette)"/>
+        </svg>
+        <div class="pins" data-pins>
+          <div class="pin" data-at=".30">
+            <span class="pin__dot"></span>
+            <span class="pin__card"><b>Highway King Dhaba</b><small>North Indian · ★ 4.6 · ready in 12 min</small></span>
+          </div>
+          <div class="pin" data-at=".55">
+            <span class="pin__dot"></span>
+            <span class="pin__card"><b>Punjabi Dhaba</b><small>Punjabi · ★ 4.4 · 48 km ahead</small></span>
+          </div>
+          <div class="pin" data-at=".78">
+            <span class="pin__dot"></span>
+            <span class="pin__card"><b>Roadside Café</b><small>Chai & snacks · ★ 4.5 · 91 km ahead</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow reveal-up">Pre-order food along your route</p>
+        <h1 class="hero__title" data-split>
+          <span class="line">Your meal.</span>
+          <span class="line line--accent">Ready when you arrive.</span>
+        </h1>
+        <p class="hero__sub reveal-up" style="--d:.9s">
+          MealMile finds the best dhabas and restaurants on your road trip, lets you order and pay on the go,
+          and has your food hot and waiting the moment you pull in.
+        </p>
+        <div class="hero__cta reveal-up" style="--d:1.05s">
+          <a class="btn btn--green magnetic" href="#download">Download MealMile</a>
+          <a class="btn btn--ghost magnetic" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <a href="#statement" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement" id="statement">
+      <p class="statement__text" data-fill>
+        Road trips run on food. But the best meals on the highway shouldn't cost you an hour of waiting,
+        a wrong turn, or a cold plate. MealMile plans the stop before you get there.
+      </p>
+    </section>
+
+    <!-- ============ HOW IT WORKS (pinned story) ============ -->
+    <section class="story" id="how" data-story>
+      <div class="story__sticky">
+        <div class="story__inner">
+
+          <div class="story__copy">
+            <p class="eyebrow">How it works</p>
+            <div class="story__rail" aria-hidden="true"><span data-rail></span></div>
+            <ol class="steps">
+              <li class="step is-active" data-step="0">
+                <span class="step__num">01</span>
+                <h3>Tell us where you're headed.</h3>
+                <p>Enter your start and destination. MealMile maps the route and shows the distance, the drive time and every good stop along the way.</p>
+              </li>
+              <li class="step" data-step="1">
+                <span class="step__num">02</span>
+                <h3>See every great meal on your route.</h3>
+                <p>Dhabas, cafés and family restaurants along the highway, with ratings, cuisines, distance ahead and how early to book.</p>
+              </li>
+              <li class="step" data-step="2">
+                <span class="step__num">03</span>
+                <h3>Order ahead. Pay in seconds.</h3>
+                <p>Pick your dishes, add a special request, and pay with UPI, cards or your MealMile Wallet. Coupons apply at checkout.</p>
+              </li>
+              <li class="step" data-step="3">
+                <span class="step__num">04</span>
+                <h3>Pull in. It's ready.</h3>
+                <p>We remind you when it's time to order and when you're 15 minutes out. The kitchen times your food to your arrival.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="phone" aria-hidden="true">
+            <div class="phone__frame">
+              <div class="phone__island"></div>
+              <div class="phone__screen">
+
+                <!-- Screen 1: plan -->
+                <div class="screen is-active" data-screen="0">
+                  <div class="app-top"><span class="mark mark--green app-top__mark"></span><b>Plan Your Food Journey</b></div>
+                  <div class="field"><i class="dot dot--start"></i><span><small>Starting point</small>Hyderabad</span></div>
+                  <div class="field"><i class="dot dot--end"></i><span><small>Destination</small>Vijayawada</span></div>
+                  <div class="mini-map">
+                    <svg viewBox="0 0 260 170">
+                      <path class="mini-map__grid" d="M0 40H260M0 90H260M0 140H260M50 0V170M120 0V170M190 0V170"/>
+                      <path class="mini-map__route" d="M20 150 C 70 140, 80 100, 120 92 S 180 60, 240 22"/>
+                      <circle cx="20" cy="150" r="6" class="mini-map__a"/>
+                      <circle cx="240" cy="22" r="6" class="mini-map__b"/>
+                      <circle cx="96" cy="112" r="4.5" class="mini-map__stop"/>
+                      <circle cx="152" cy="80" r="4.5" class="mini-map__stop" style="animation-delay:.25s"/>
+                      <circle cx="198" cy="48" r="4.5" class="mini-map__stop" style="animation-delay:.5s"/>
+                    </svg>
+                  </div>
+                  <div class="stats">
+                    <div><small>Total distance</small><b>275 km</b></div>
+                    <div><small>Est. duration</small><b>4h 50m</b></div>
+                    <div><small>Restaurants found</small><b>18</b></div>
+                  </div>
+                  <div class="app-btn">Find meals on my route</div>
+                </div>
+
+                <!-- Screen 2: discover -->
+                <div class="screen" data-screen="1">
+                  <div class="app-top"><b>Along your route</b><span class="chip">18 stops</span></div>
+                  <div class="stop">
+                    <img src="assets/img/stop-highway_king_dhaba.jpg" alt="" loading="lazy">
+                    <div><b>Highway King Dhaba</b><small>North Indian · ★ 4.6</small><em>62 km · Pre book by: 1hr</em></div>
+                  </div>
+                  <div class="stop">
+                    <img src="assets/img/stop-punjabi_dhaba.jpg" alt="" loading="lazy">
+                    <div><b>Punjabi Dhaba</b><small>Punjabi · ★ 4.4</small><em>118 km · Pre book by: 1hr</em></div>
+                  </div>
+                  <div class="stop">
+                    <img src="assets/img/stop-roadside_cafe.jpg" alt="" loading="lazy">
+                    <div><b>Roadside Café</b><small>Chai & snacks · ★ 4.5</small><em>171 km · Pre book by: 30m</em></div>
+                  </div>
+                  <div class="stop">
+                    <img src="assets/img/stop-highway_dhaba.jpg" alt="" loading="lazy">
+                    <div><b>Highway Dhaba</b><small>Andhra · ★ 4.3</small><em>214 km · Pre book by: 1hr</em></div>
+                  </div>
+                </div>
+
+                <!-- Screen 3: order -->
+                <div class="screen" data-screen="2">
+                  <div class="app-top"><b>Highway King Dhaba</b><span class="chip chip--green">Open</span></div>
+                  <div class="item"><img src="assets/img/dish-butter_chicken.jpg" alt=""><span>Butter Chicken<small>₹280</small></span><i class="qty">1</i></div>
+                  <div class="item"><img src="assets/img/dish-panner.jpg" alt=""><span>Paneer Butter Masala<small>₹240</small></span><i class="qty">1</i></div>
+                  <div class="item"><img src="assets/img/dish-roti.jpg" alt=""><span>Butter Naan<small>₹40</small></span><i class="qty">4</i></div>
+                  <div class="item"><img src="assets/img/dish-lassi.jpg" alt=""><span>Sweet Lassi<small>₹80</small></span><i class="qty">2</i></div>
+                  <div class="note">“Extra spicy, no onions”</div>
+                  <div class="pay">
+                    <span>UPI · Wallet · Card</span>
+                    <b>Pay ₹840</b>
+                  </div>
+                </div>
+
+                <!-- Screen 4: arrive -->
+                <div class="screen screen--lock" data-screen="3">
+                  <div class="lock-time">7:42</div>
+                  <div class="lock-date">Saturday, on NH65</div>
+                  <div class="notif" style="--i:0"><span class="mark mark--green notif__mark"></span><div><b>Approaching Highway King Dhaba</b><small>15 minutes until your scheduled stop</small></div></div>
+                  <div class="notif" style="--i:1"><span class="mark mark--green notif__mark"></span><div><b>Your order is being prepared</b><small>Timed to your arrival. See you soon.</small></div></div>
+                  <div class="notif" style="--i:2"><span class="mark mark--green notif__mark"></span><div><b>Order ready ✓</b><small>Hot and waiting. Enjoy your meal.</small></div></div>
+                  <div class="trip">
+                    <div class="trip__head"><small>Current trip</small><b data-trip>30% complete</b></div>
+                    <div class="trip__bar"><span></span></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="phone__glow"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DISH MARQUEE ============ -->
+    <section class="marquee" aria-label="Dishes on MealMile">
+      <div class="marquee__row" data-marquee>
+        <div class="marquee__track">
+          <span class="dish"><img src="assets/img/dish-butter_chicken.jpg" alt="">Butter Chicken</span>
+          <span class="word">Dhabas</span>
+          <span class="dish"><img src="assets/img/dish-panner.jpg" alt="">Paneer</span>
+          <span class="word">Cafés</span>
+          <span class="dish"><img src="assets/img/dish-roti.jpg" alt="">Butter Naan</span>
+          <span class="word">Family restaurants</span>
+          <span class="word">Veg & non-veg</span>
+          <span class="dish"><img src="assets/img/dish-lassi.jpg" alt="">Lassi</span>
+          <span class="word">Chai stops</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES (bento) ============ -->
+    <section class="features" id="features">
+      <header class="section-head">
+        <p class="eyebrow reveal-up">Features</p>
+        <h2 class="reveal-up" style="--d:.1s">Everything the road needs.<br><span class="muted">Nothing it doesn't.</span></h2>
+      </header>
+
+      <div class="bento">
+        <article class="card card--wide reveal-up" data-spot>
+          <div class="card__copy">
+            <h3>Route-smart discovery</h3>
+            <p>Restaurants appear in the order you'll reach them, with distance ahead, cuisine, ratings and prep time.</p>
+          </div>
+          <div class="viz viz--route" aria-hidden="true">
+            <svg viewBox="0 0 420 120"><path d="M10 100 C 90 100, 120 30, 210 40 S 330 100, 410 20"/><circle cx="106" cy="66" r="7"/><circle cx="210" cy="40" r="7"/><circle cx="314" cy="64" r="7"/></svg>
+          </div>
+        </article>
+
+        <article class="card reveal-up" style="--d:.08s" data-spot>
+          <div class="viz viz--clock" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring"/></svg>
+            <b>20<small>min</small></b>
+          </div>
+          <h3>Perfect timing</h3>
+          <p>Time-sensitive nudges tell you exactly when to pre-order, so food is fresh, never early and never late.</p>
+        </article>
+
+        <article class="card reveal-up" style="--d:.16s" data-spot>
+          <div class="viz viz--track" aria-hidden="true"><span></span></div>
+          <h3>Live trip tracking</h3>
+          <p>Follow your current trip, upcoming stops and order status, from confirmed to preparing to ready.</p>
+        </article>
+
+        <article class="card reveal-up" data-spot>
+          <div class="viz viz--pay" aria-hidden="true"><span>UPI</span><span>Card</span><span>Wallet</span></div>
+          <h3>Pay your way</h3>
+          <p>Secure checkout with UPI, cards and net banking, plus a MealMile Wallet for one-tap payments.</p>
+        </article>
+
+        <article class="card reveal-up" style="--d:.08s" data-spot>
+          <div class="viz viz--coupon" aria-hidden="true"><span>20% OFF</span></div>
+          <h3>Offers & coupons</h3>
+          <p>Deals from restaurants on your route, applied in a tap at checkout.</p>
+        </article>
+
+        <article class="card reveal-up" style="--d:.16s" data-spot>
+          <div class="viz viz--stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Rate & refer</h3>
+          <p>Rate every stop to help the next traveller, and invite friends to ride along.</p>
+        </article>
+
+        <article class="card card--wide reveal-up" style="--d:.08s" data-spot>
+          <div class="card__copy">
+            <h3>Help on the road</h3>
+            <p>Chat with MealMile support, call the restaurant or open directions in one tap, right from your order.</p>
+          </div>
+          <div class="viz viz--help" aria-hidden="true">
+            <span class="bubble bubble--in">Running 10 min late, can you hold my order?</span>
+            <span class="bubble bubble--out">No problem! Your food will be ready when you arrive.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ KINETIC BAND ============ -->
+    <section class="kinetic" data-kinetic aria-label="Pull in. Pick up. Back on the road.">
+      <div class="kinetic__sticky">
+        <p class="kinetic__line" data-kline>
+          <span>Pull in.</span><span class="accent">Pick up.</span><span>Back on the road.</span>
+          <span class="mark kinetic__mark"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PARTNERS ============ -->
+    <section class="partners" id="partners">
+      <div class="partners__inner">
+        <div class="partners__copy">
+          <p class="eyebrow eyebrow--dark reveal-up">For restaurants</p>
+          <h2 class="reveal-up" style="--d:.1s">Every traveller on your highway is a guest you can plan for.</h2>
+          <p class="lead reveal-up" style="--d:.2s">
+            The MealMile partner app sends you paid pre-orders with each guest's expected arrival time,
+            so your kitchen cooks at the right moment and no one waits for their food.
+          </p>
+          <a href="mailto:hello@mealmile.in?subject=Partner%20with%20MealMile" class="btn btn--dark magnetic reveal-up" style="--d:.3s">Partner with MealMile</a>
+        </div>
+
+        <ul class="perks">
+          <li class="reveal-up"><span>01</span><div><h4>Orders with arrival times</h4><p>See who's coming, what they ordered and when they'll pull in.</p></div></li>
+          <li class="reveal-up" style="--d:.08s"><span>02</span><div><h4>Accept in one tap</h4><p>Smart reminders make sure no order is missed or runs late.</p></div></li>
+          <li class="reveal-up" style="--d:.16s"><span>03</span><div><h4>Your menu, your rules</h4><p>Manage dishes, add-ons, prices and opening hours yourself.</p></div></li>
+          <li class="reveal-up" style="--d:.24s"><span>04</span><div><h4>Earnings, clearly</h4><p>Track earnings, settlements and withdrawals in one place.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="download" id="download">
+      <div class="download__halo" aria-hidden="true"></div>
+      <span class="mark download__mark reveal-scale" aria-hidden="true"></span>
+      <h2 class="reveal-up">Never miss a great meal<br>on your journey.</h2>
+      <p class="reveal-up" style="--d:.1s">Free on Android and iPhone.</p>
+      <div class="stores reveal-up" style="--d:.2s">
+        <a class="store magnetic" href="https://play.google.com/store/apps/details?id=com.mealmileuser.app" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11 11.4 2.5 2.6-11.2 6.4 8.7-9Zm3.8-3.9 2.9 1.7c.9.5.9 1.6 0 2.1l-2.9 1.7-2.8-2.8 2.8-2.7ZM5.9 1.8l11.2 6.4-2.5 2.6-8.7-9Z"/></svg>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+        <!-- TODO: replace href with the App Store link once the iOS listing URL is confirmed -->
+        <a class="store magnetic" href="#download" data-todo="app-store-url">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5Z"/></svg>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a href="#top" class="brand brand--footer"><span class="mark brand__mark"></span><span class="brand__word">MealMile</span></a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#partners">For restaurants</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:hello@mealmile.in">Contact</a>
+      </nav>
+    </div>
+    <div class="footer__word" aria-hidden="true" data-footword>MealMile</div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> MealMile. All rights reserved.</span>
+      <span>Made for India's highways.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
