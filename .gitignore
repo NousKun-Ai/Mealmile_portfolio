@@ -1,4 +1,18 @@
+# OS
 .DS_Store
+Thumbs.db
+
+# Editors
+*.code-workspace
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+.env.*
+
+# Tooling / hosting
 node_modules/
 .vercel/
 .netlify/
+*.log

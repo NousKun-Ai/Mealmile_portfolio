@@ -13,12 +13,11 @@ assets/js/main.js     motion: loader, hero route, scroll story, kinetic type
 assets/img/           logo mark, app icon, dish and restaurant photos
 ```
 
-Open `mealmile-website.code-workspace` in VS Code to work on the site as its own workspace.
-
 ## Run it locally
 
+From the repo folder:
+
 ```bash
-cd mealmile_landing
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
@@ -79,12 +78,30 @@ If the site will live at `mealmile.in`, the current app's links to `/privacy.htm
 Any static host works. The two simplest options:
 
 **AWS (matches the infra plan): S3 + CloudFront**
-1. Create a private S3 bucket and upload the folder contents (`aws s3 sync . s3://<bucket> --exclude ".git/*" --exclude "README.md"`).
+1. Create a private S3 bucket and upload the folder contents (`aws s3 sync . s3://<bucket> --exclude ".git*" --exclude "*.DS_Store" --exclude "README.md"`).
 2. Create a CloudFront distribution with the bucket as origin (Origin Access Control) and default root object `index.html`.
 3. Request an ACM certificate in **us-east-1** for the domain (and `www.`), and attach it to the distribution.
 4. In Route 53 (or your DNS provider), point the domain to the distribution with an A/AAAA alias, or a CNAME for `www`.
 
 **Fastest: Vercel or Netlify.** Import the repo with no build command and `.` as the output directory, then add the domain in the dashboard.
+
+## Security
+
+Each page sets a Content-Security-Policy in a `<meta>` tag. Scripts, styles and images can load only from this site, plus Google Fonts. Inline scripts and inline `style=""` attributes are blocked. Keep it that way: put new styles in the CSS files and new code in `main.js`. If you add a third-party service (analytics, a form, an embed), add its domain to the policy in all four pages.
+
+Some protections only work as HTTP headers, so set these on the host when you deploy:
+
+| Header | Value | Protects against |
+|---|---|---|
+| `Strict-Transport-Security` | `max-age=63072000; includeSubDomains` | Downgrade to plain HTTP |
+| `Content-Security-Policy` | `frame-ancestors 'none'` | Other sites framing the page (clickjacking) |
+| `X-Content-Type-Options` | `nosniff` | Browsers guessing file types |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Leaking full URLs to other sites |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` | Embedded content asking for device access |
+
+- **CloudFront:** attach a response headers policy. The managed `SecurityHeadersPolicy` covers most of these. Add `frame-ancestors` as a custom header.
+- **Vercel:** add a `headers` block to `vercel.json`.
+- **Netlify:** add a `_headers` file.
 
 ## Accessibility and performance
 
